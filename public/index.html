@@ -36,6 +36,7 @@
           radial-gradient(circle at top right, rgba(236, 72, 153, 0.16), transparent 55%),
           linear-gradient(145deg, #020617, #020617 30%, #030712 70%, #020617);
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
         padding: 24px 12px;
@@ -641,6 +642,91 @@
         cursor: pointer;
         white-space: nowrap;
       }
+
+      .fix-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.85);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 30;
+      }
+
+      .fix-modal {
+        width: 100%;
+        max-width: 460px;
+        background: #020617;
+        border-radius: 18px;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        box-shadow: var(--shadow-soft);
+        padding: 18px 18px 16px;
+      }
+
+      .fix-modal h2 {
+        margin: 0 0 8px;
+        font-size: 1.1rem;
+      }
+
+      .fix-modal p {
+        margin: 0 0 12px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .fix-field {
+        margin-bottom: 8px;
+      }
+
+      .fix-field label {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .fix-modal input,
+      .fix-modal textarea {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.6);
+        background: #020617;
+        color: var(--text);
+        font-size: 0.86rem;
+        padding: 7px 9px;
+        outline: none;
+      }
+
+      .fix-modal textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+
+      .fix-modal-footer {
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .fix-modal-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn-ghost {
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.6);
+        padding: 5px 10px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+      }
     </style>
   </head>
   <body>
@@ -750,6 +836,65 @@
       </section>
     </main>
 
+    <div class="fix-modal-backdrop" id="fix-modal">
+      <div class="fix-modal">
+        <h2 id="fix-title">Kërko ndihmë për përputhje</h2>
+        <p id="fix-desc">
+          Plotësoni të dhënat e kontaktit dhe ne do t&apos;ju kthehemi me një
+          ofertë dhe plan konkret për rregullimin e mangësive të GDPR.
+        </p>
+        <form id="fix-form">
+          <div class="fix-field">
+            <label for="fix-name" id="fix-name-label">Emri dhe mbiemri</label>
+            <input id="fix-name" name="name" type="text" />
+          </div>
+          <div class="fix-field">
+            <label for="fix-email" id="fix-email-label">Email (i detyrueshëm)</label>
+            <input id="fix-email" name="email" type="email" required />
+          </div>
+          <div class="fix-field">
+            <label for="fix-company" id="fix-company-label">Kompania / website owner</label>
+            <input id="fix-company" name="company" type="text" />
+          </div>
+          <div class="fix-field">
+            <label for="fix-website" id="fix-website-label">Faqja (URL)</label>
+            <input id="fix-website" name="website" type="text" readonly />
+          </div>
+          <div class="fix-field">
+            <label for="fix-notes" id="fix-notes-label">Shënime shtesë</label>
+            <textarea id="fix-notes" name="message"></textarea>
+          </div>
+          <input type="hidden" id="fix-score" name="score" />
+          <input type="hidden" id="fix-lang" name="lang" value="sq" />
+          <div class="fix-modal-footer">
+            <span id="fix-status" class="helper-text"></span>
+            <div class="fix-modal-actions">
+              <button type="button" class="btn-ghost" id="fix-cancel">Mbyll</button>
+              <button type="submit" class="cta-btn-primary" id="fix-submit">
+                Dërgo kërkesën
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer style="margin-top: 16px; width: 100%; max-width: 880px; display: flex; justify-content: center;">
+      <a
+        href="https://starlabs.dev"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; color: #9ca3af; text-decoration: none;"
+      >
+        <span>Powered by</span>
+        <img
+          src="/starlabs-logo.png"
+          alt="StarLabs"
+          style="height: 22px; display: block;"
+        />
+      </a>
+    </footer>
+
     <script>
       const form = document.getElementById('check-form');
       const urlInput = document.getElementById('site-url');
@@ -769,6 +914,13 @@
       const ctaText = document.getElementById('cta-text');
       const ctaPrimary = document.getElementById('cta-primary');
       const ctaSecondary = document.getElementById('cta-secondary');
+      const fixModal = document.getElementById('fix-modal');
+      const fixForm = document.getElementById('fix-form');
+      const fixCancel = document.getElementById('fix-cancel');
+      const fixWebsite = document.getElementById('fix-website');
+      const fixScore = document.getElementById('fix-score');
+      const fixLang = document.getElementById('fix-lang');
+      const fixStatus = document.getElementById('fix-status');
 
       let currentLang = 'sq';
       let lastData = null;
@@ -962,6 +1114,8 @@
           ctaPrimary.textContent = t.ctaPrimary;
           ctaSecondary.textContent = t.ctaSecondary;
           ctaSummary.style.display = 'block';
+          if (fixWebsite) fixWebsite.value = url || '';
+          if (fixScore) fixScore.value = String(score);
         } else if (ctaSummary) {
           ctaSummary.style.display = 'none';
         }
@@ -1048,6 +1202,63 @@
 
       // apply initial language (Albanian) texts
       applyStaticTranslations();
+
+      function openFixModal() {
+        if (!fixModal) return;
+        fixStatus.textContent = '';
+        fixModal.style.display = 'flex';
+        const emailInput = document.getElementById('fix-email');
+        if (emailInput) emailInput.focus();
+        if (fixLang) fixLang.value = currentLang;
+      }
+
+      function closeFixModal() {
+        if (!fixModal) return;
+        fixModal.style.display = 'none';
+      }
+
+      if (ctaPrimary) {
+        ctaPrimary.addEventListener('click', () => {
+          openFixModal();
+        });
+      }
+
+      if (fixCancel) {
+        fixCancel.addEventListener('click', () => {
+          closeFixModal();
+        });
+      }
+
+      if (fixForm) {
+        fixForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const formData = new FormData(fixForm);
+          const payload = Object.fromEntries(formData.entries());
+          fixStatus.textContent = currentLang === 'sq'
+            ? 'Duke dërguar kërkesën...'
+            : 'Sending request...';
+          try {
+            const res = await fetch('/api/fix-request', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) {
+              throw new Error(data.error || 'Failed to submit request');
+            }
+            fixStatus.textContent = currentLang === 'sq'
+              ? 'Kërkesa u dërgua. Do t’ju kontaktojmë së shpejti.'
+              : 'Request sent. We will contact you shortly.';
+            setTimeout(closeFixModal, 1500);
+          } catch (err) {
+            console.error(err);
+            fixStatus.textContent = currentLang === 'sq'
+              ? 'Dështoi dërgimi i kërkesës. Provojeni sërish.'
+              : 'Could not submit request. Please try again.';
+          }
+        });
+      }
 
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
