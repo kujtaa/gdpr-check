@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>GDPR Transparency & Cookie Check</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg: #050816;
+        --bg-alt: #0b1020;
+        --accent: #4f46e5;
+        --accent-soft: rgba(79, 70, 229, 0.14);
+        --accent-strong: rgba(129, 140, 248, 0.5);
+        --danger: #ef4444;
+        --success: #22c55e;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --border-subtle: rgba(148, 163, 184, 0.35);
+        --card-radius: 18px;
+        --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+          sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(79, 70, 229, 0.22), transparent 55%),
+          radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.18), transparent 55%),
+          radial-gradient(circle at top right, rgba(236, 72, 153, 0.16), transparent 55%),
+          linear-gradient(145deg, #020617, #020617 30%, #030712 70%, #020617);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 12px;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 16px 10px;
+        }
+      }
+
+      .shell {
+        width: 100%;
+        max-width: 880px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: stretch;
+      }
+
+      .panel {
+        position: relative;
+        background: radial-gradient(circle at top left, #020617, #020617 40%, #020617);
+        border-radius: var(--card-radius);
+        padding: 20px 20px 18px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(16px);
+        overflow: hidden;
+      }
+
+      @media (max-width: 600px) {
+        .panel {
+          padding: 18px 16px 16px;
+        }
+      }
+
+      .panel-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      h1 {
+        font-size: clamp(1.7rem, 2.1vw, 2.05rem);
+        letter-spacing: -0.04em;
+        margin: 0 0 6px;
+      }
+
+      .title-accent {
+        background: linear-gradient(120deg, #e5e7eb, #bfdbfe, #a5b4fc);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        color: var(--muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        margin-bottom: 12px;
+      }
+
+      .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: radial-gradient(circle, #22c55e, #16a34a);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+      }
+
+      .subtitle {
+        font-size: 0.93rem;
+        color: var(--muted);
+        max-width: 540px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .lang-switch {
+        position: fixed;
+        top: 14px;
+        right: 16px;
+        display: inline-flex;
+        gap: 6px;
+        padding: 4px 6px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        z-index: 20;
+      }
+
+      .lang-btn {
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.78rem;
+        padding: 3px 9px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.11em;
+      }
+
+      .lang-btn.active {
+        background: rgba(79, 70, 229, 0.9);
+        color: #e5e7eb;
+        border-color: rgba(129, 140, 248, 0.9);
+      }
+
+      .highlight-callout {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.82rem;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(96, 165, 250, 0.4);
+        color: #bfdbfe;
+        margin-bottom: 20px;
+      }
+
+      .highlight-badge {
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: rgba(79, 70, 229, 0.2);
+        color: #a5b4fc;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.11em;
+      }
+
+      form {
+        margin-top: 8px;
+      }
+
+      label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--muted);
+        margin-bottom: 6px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .input-row {
+        display: flex;
+        gap: 10px;
+        align-items: stretch;
+      }
+
+      input[type='text'] {
+        width: 100%;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        padding: 11px 120px 11px 16px;
+        background: rgba(15, 23, 42, 0.95);
+        color: var(--text);
+        font-size: 0.9rem;
+        outline: none;
+        box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.5);
+        transition:
+          border-color 160ms ease-out,
+          box-shadow 160ms ease-out,
+          background 220ms ease-out;
+      }
+
+      .input-wrapper {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+      }
+
+      @media (max-width: 640px) {
+        .input-row {
+          flex-direction: column;
+        }
+
+        input[type='text'] {
+          padding-right: 14px;
+        }
+      }
+
+      input[type='text']::placeholder {
+        color: rgba(148, 163, 184, 0.6);
+      }
+
+      input[type='text']:focus {
+        border-color: rgba(129, 140, 248, 0.9);
+        box-shadow:
+          0 0 0 1px rgba(79, 70, 229, 0.5),
+          0 0 0 8px rgba(79, 70, 229, 0.25);
+        background: radial-gradient(circle at top left, #020617, #020617 40%, #020617);
+      }
+
+      .input-prefix {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.8rem;
+        color: rgba(148, 163, 184, 0.9);
+      }
+
+      .helper-text {
+        margin-top: 8px;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .gov-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.82rem;
+        margin-top: 12px;
+        padding: 4px 7px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px dashed rgba(148, 163, 184, 0.6);
+        color: #e5e7eb;
+      }
+
+      .gov-chip {
+        font-size: 0.7rem;
+        color: #93c5fd;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      button[type='submit'] {
+        border-radius: 999px;
+        border: none;
+        padding: 0 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        background: radial-gradient(circle at top left, #4f46e5, #7c3aed);
+        color: #e5e7eb;
+        cursor: pointer;
+        box-shadow:
+          0 14px 30px rgba(67, 56, 202, 0.75),
+          0 0 0 1px rgba(129, 140, 248, 0.75);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        white-space: nowrap;
+        min-width: 130px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      @media (max-width: 640px) {
+        button[type='submit'] {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      button[type='submit']::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 0% 0%, rgba(248, 250, 252, 0.4), transparent 55%);
+        opacity: 0;
+        transition: opacity 200ms ease-out;
+      }
+
+      button[type='submit']:hover::before {
+        opacity: 0.9;
+      }
+
+      button[type='submit']:disabled {
+        opacity: 0.6;
+        cursor: default;
+        box-shadow:
+          0 0 0 1px rgba(30, 64, 175, 0.6),
+          0 8px 20px rgba(15, 23, 42, 0.7);
+      }
+
+      .btn-label {
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn-spinner {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        border: 2px solid rgba(226, 232, 240, 0.4);
+        border-top-color: #e5e7eb;
+        animation: spin 620ms linear infinite;
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn-icon {
+        position: relative;
+        z-index: 1;
+        font-size: 0.9rem;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .disclaimer {
+        margin-top: 18px;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .disclaimer strong {
+        color: #e5e7eb;
+      }
+
+      .results-panel {
+        background: radial-gradient(circle at top right, #020617, #020617 55%, #020617);
+        border-color: rgba(15, 23, 42, 0.9);
+      }
+
+      .results-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .results-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.95);
+        border: 1px solid rgba(148, 163, 184, 0.6);
+      }
+
+      .score-value {
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .score-label {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.11em;
+      }
+
+      .status-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        margin-top: 4px;
+      }
+
+      .status-chip.good {
+        background: rgba(22, 163, 74, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.6);
+        color: #bbf7d0;
+      }
+
+      .status-chip.warning {
+        background: rgba(234, 179, 8, 0.12);
+        border: 1px solid rgba(250, 204, 21, 0.7);
+        color: #fef9c3;
+      }
+
+      .status-chip.risk {
+        background: rgba(248, 113, 113, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.85);
+        color: #fee2e2;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+      }
+
+      .status-dot.good {
+        background: radial-gradient(circle, #22c55e, #16a34a);
+      }
+
+      .status-dot.warning {
+        background: radial-gradient(circle, #eab308, #ca8a04);
+      }
+
+      .status-dot.risk {
+        background: radial-gradient(circle, #ef4444, #b91c1c);
+      }
+
+      .results-body {
+        margin-top: 10px;
+        max-height: min(380px, 60vh);
+        overflow: auto;
+        padding-right: 4px;
+      }
+
+      .result-row {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 12px;
+        padding: 10px 11px;
+        border-radius: 12px;
+        border: 1px solid rgba(31, 41, 55, 0.9);
+        background: linear-gradient(
+          132deg,
+          rgba(15, 23, 42, 0.98),
+          rgba(15, 23, 42, 0.98),
+          rgba(15, 23, 42, 0.96)
+        );
+        margin-bottom: 8px;
+      }
+
+      @media (max-width: 900px) {
+        .result-row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .result-main {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .result-label {
+        font-size: 0.86rem;
+        font-weight: 600;
+      }
+
+      .result-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        font-size: 0.72rem;
+      }
+
+      .meta-chip {
+        padding: 3px 7px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .pill-pass {
+        background: rgba(22, 163, 74, 0.12);
+        border-color: rgba(34, 197, 94, 0.7);
+        color: #bbf7d0;
+      }
+
+      .pill-fail {
+        background: rgba(248, 113, 113, 0.12);
+        border-color: rgba(239, 68, 68, 0.85);
+        color: #fee2e2;
+      }
+
+      .pill-category {
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .result-detail {
+        font-size: 0.8rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .empty {
+        margin-top: 10px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .error-box {
+        margin-top: 10px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        border: 1px solid rgba(248, 113, 113, 0.9);
+        background: rgba(15, 23, 42, 0.98);
+        font-size: 0.82rem;
+        color: #fee2e2;
+      }
+
+      .error-title {
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .scroll-fade {
+        position: relative;
+      }
+
+      .scroll-fade::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: 22px;
+        background: linear-gradient(
+          to bottom,
+          rgba(15, 23, 42, 0),
+          rgba(15, 23, 42, 1)
+        );
+        pointer-events: none;
+      }
+
+      .footnote {
+        margin-top: 10px;
+        font-size: 0.76rem;
+        color: rgba(148, 163, 184, 0.7);
+      }
+
+      .cta-summary {
+        margin-top: 14px;
+        padding: 10px 11px;
+        border-radius: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: rgba(15, 23, 42, 0.95);
+        display: none;
+      }
+
+      .cta-summary-main {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+
+      .cta-percentage {
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--danger);
+        text-shadow:
+          0 0 12px rgba(239, 68, 68, 0.7),
+          0 0 30px rgba(239, 68, 68, 0.6);
+      }
+
+      .cta-text {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .cta-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .cta-btn-primary {
+        border-radius: 999px;
+        border: none;
+        padding: 6px 14px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        background: radial-gradient(circle at top left, #4f46e5, #7c3aed);
+        color: #e5e7eb;
+        cursor: pointer;
+        box-shadow:
+          0 10px 20px rgba(67, 56, 202, 0.6),
+          0 0 0 1px rgba(129, 140, 248, 0.75);
+        white-space: nowrap;
+      }
+
+      .cta-btn-secondary {
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.6);
+        padding: 6px 10px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="lang-switch" aria-label="Language switch">
+      <button type="button" class="lang-btn active" data-lang="sq">AL</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+
+    <main class="shell">
+      <section class="panel">
+        <div class="panel-inner">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span id="badge-label">Kontrollues heuristik i transparencës GDPR</span>
+          </div>
+          <h1>
+            <span id="main-title">Kontrolloni shpejt faqen tuaj për</span>
+            <span class="title-accent" id="main-title-accent">mangësi në transparencë (GDPR)</span>
+          </h1>
+          <p class="subtitle" id="subtitle-text">
+            Vendosni faqen kryesore dhe kryeni një kontroll automatik mbi elementët
+            kryesorë që thekson njoftimi i Agjencisë: njoftimi i privatësisë,
+            njoftimi për cookies dhe informacioni bazë për përpunimin.
+          </p>
+          <div class="highlight-callout">
+            <span class="highlight-badge" id="highlight-badge">Bazuar në njoftimin e Agjencisë</span>
+            <span id="highlight-text">Mungesa e njoftimit të privatësisë / cookies është rrezik i lartë.</span>
+          </div>
+
+          <form id="check-form">
+            <label for="site-url" id="label-site">Faqja për kontroll</label>
+            <div class="input-row">
+              <div class="input-wrapper">
+                <input
+                  id="site-url"
+                  name="site-url"
+                  type="text"
+                  placeholder="https://example.com"
+                  autocomplete="off"
+                  inputmode="url"
+                />
+              </div>
+              <button type="submit" id="check-button">
+                <span class="btn-label">Run check</span>
+                <span class="btn-icon" aria-hidden="true">➜</span>
+              </button>
+            </div>
+            <p class="helper-text" id="helper-text">
+              Mjeti merr vetëm HTML publik të faqes kryesore dhe kërkon për
+              njoftimin e privatësisë, cookies, veglat e pëlqimit dhe të drejtat bazë.
+            </p>
+          </form>
+
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="panel-inner">
+          <div class="results-header">
+            <div>
+              <div class="results-title">Scan result</div>
+              <div id="results-target" class="helper-text"></div>
+            </div>
+            <div id="score-container" class="score-pill" style="display: none">
+              <div class="score-value" id="score-value">0%</div>
+              <div class="score-label">Baseline transparency</div>
+            </div>
+          </div>
+
+          <div id="status-chip" class="status-chip warning" style="display: none">
+            <span class="status-dot warning"></span>
+            <span id="status-text"></span>
+          </div>
+
+          <div id="error-box" class="error-box" style="display: none">
+            <div class="error-title">We couldn&apos;t complete the scan.</div>
+            <div id="error-message"></div>
+          </div>
+
+          <div class="cta-summary" id="cta-summary">
+            <div class="cta-summary-main">
+              <div class="cta-percentage" id="cta-percentage">0%</div>
+              <div class="cta-text" id="cta-text"></div>
+            </div>
+            <div class="cta-actions">
+              <button type="button" class="cta-btn-primary" id="cta-primary"></button>
+              <button type="button" class="cta-btn-secondary" id="cta-secondary"></button>
+            </div>
+          </div>
+
+          <div class="results-body scroll-fade" id="results-body">
+            <div class="empty" id="empty-state">
+              Ende nuk ka kontroll. Kryeni një kontroll për të parë nëse faqja
+              juaj kryesore paraqet: njoftim privatësie, njoftim për cookies,
+              vegla pëlqimi dhe informacion mbi bazat ligjore dhe të drejtat.
+            </div>
+          </div>
+
+          <p class="footnote" id="footnote-text">
+            Ky kontrollues fokusohet vetëm te
+            <strong>detyrimet e transparencës dhe informimit</strong>
+            (politika e privatësisë, njoftimi për cookies, formulimet bazë të të drejtave).
+            Nuk verifikon regjistrat e brendshëm, marrëveshjet e përpunimit,
+            procedurat e shkeljeve apo përputhjen reale juridike.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById('check-form');
+      const urlInput = document.getElementById('site-url');
+      const button = document.getElementById('check-button');
+      const resultsBody = document.getElementById('results-body');
+      const emptyState = document.getElementById('empty-state');
+      const errorBox = document.getElementById('error-box');
+      const errorMessage = document.getElementById('error-message');
+      const scoreContainer = document.getElementById('score-container');
+      const scoreValue = document.getElementById('score-value');
+      const statusChip = document.getElementById('status-chip');
+      const statusText = document.getElementById('status-text');
+      const resultsTarget = document.getElementById('results-target');
+      const langButtons = document.querySelectorAll('.lang-btn');
+      const ctaSummary = document.getElementById('cta-summary');
+      const ctaPercentage = document.getElementById('cta-percentage');
+      const ctaText = document.getElementById('cta-text');
+      const ctaPrimary = document.getElementById('cta-primary');
+      const ctaSecondary = document.getElementById('cta-secondary');
+
+      let currentLang = 'sq';
+      let lastData = null;
+
+      const i18n = {
+        sq: {
+          static: {
+            badgeLabel: 'Kontrollues heuristik i transparencës GDPR',
+            mainTitle: 'Kontrolloni shpejt faqen tuaj për',
+            mainTitleAccent: 'mangësi në transparencë (GDPR)',
+            subtitle:
+              'Vendosni faqen kryesore dhe kryeni një kontroll automatik mbi elementët kryesorë që thekson njoftimi i Agjencisë: njoftimi i privatësisë, njoftimi për cookies dhe informacioni bazë për përpunimin.',
+            highlightBadge: 'Bazuar në njoftimin e Agjencisë',
+            highlightText:
+              'Mungesa e njoftimit të privatësisë / cookies është rrezik i lartë.',
+            labelSite: 'Faqja për kontroll',
+            helperText:
+              'Mjeti merr vetëm HTML publik të faqes kryesore dhe kërkon për njoftimin e privatësisë, cookies, veglat e pëlqimit dhe të drejtat bazë.',
+            govChip: 'Fokus i Agjencisë',
+            govText:
+              'Mungesa e politikës së privatësisë / cookies dhe njoftimit fillestar për përdorimin e tyre përmendet shprehimisht në paralajmërim.',
+            resultsTitle: 'Rezultati i kontrollit',
+            emptyState:
+              'Ende nuk ka kontroll. Kryeni një kontroll për të parë nëse faqja juaj kryesore paraqet: njoftim privatësie, njoftim për cookies, vegla pëlqimi dhe informacion mbi bazat ligjore dhe të drejtat.',
+            footnote:
+              'Ky kontrollues fokusohet vetëm te detyrimet e transparencës dhe informimit (politika e privatësisë, njoftimi për cookies, formulimet bazë të të drejtave). Nuk verifikon regjistrat e brendshëm, marrëveshjet e përpunimit, procedurat e shkeljeve apo përputhjen reale juridike.',
+            buttonLabel: 'Kontrollo faqen',
+            ctaText:
+              'Bazuar në këtë rezultat, jeni rreth {score}% drejt një transparence solide sipas GDPR. Pjesa tjetër mund të adresohet duke rregulluar elementët e munguar nga një raport i detajuar.',
+            ctaPrimary: 'RREGULLOJE',
+            ctaSecondary: 'EKSPORTO RAPORTIN'
+          },
+          status: {
+            good:
+              'Transparencë bazike e mirë – sërish kërkohet rishikim juridik.',
+            warning:
+              'Transparencë e pjesshme – përmirësime të forta rekomandohen.',
+            risk:
+              'Rrezik i lartë për mospërputhje me detyrimet e transparencës dhe njoftimeve për cookies.'
+          }
+        },
+        en: {
+          static: {
+            badgeLabel: 'Heuristic GDPR transparency check',
+            mainTitle: 'Quickly scan your site for',
+            mainTitleAccent: 'GDPR transparency gaps',
+            subtitle:
+              'Paste your homepage and run an automated check focused on what the authority letter highlights: privacy notice, cookies notice and basic information duties. This does not replace a legal review.',
+            highlightBadge: 'Based on IPA warning',
+            highlightText:
+              'Absence of privacy / cookie notice is a key risk area.',
+            labelSite: 'Website to check',
+            helperText:
+              'The tool will fetch the public HTML of your homepage and look for privacy & cookie information, consent tooling, and basic rights language.',
+            govChip: 'Authority focus',
+            govText:
+              'Missing privacy / cookies policy and initial notice are explicitly mentioned in the authority’s warning.',
+            resultsTitle: 'Scan result',
+            emptyState:
+              'No scan yet. Run a check to see whether your homepage exposes: privacy / cookies notice, consent tooling, legal bases and rights information as required by the authority’s warning.',
+            footnote:
+              'This checker focuses on transparency & information duties only (privacy policy, cookies notice, basic rights wording). It does not verify your internal records, data processing agreements, breach procedures, or actual legal compliance.',
+            buttonLabel: 'Run check',
+            ctaText:
+              'Based on this score, you are about {score}% of the way to a solid transparency baseline under GDPR. The remaining gaps can be fixed from an exportable report of missing items.',
+            ctaPrimary: 'FIX IT',
+            ctaSecondary: 'EXPORT REPORT'
+          },
+          status: {
+            good:
+              'Good baseline transparency detected (manual legal review still required).',
+            warning:
+              'Partial transparency detected – improvements strongly recommended.',
+            risk:
+              'High risk of non-compliance with transparency and cookie information duties.'
+          }
+        }
+      };
+
+      let isLoading = false;
+
+      function applyStaticTranslations() {
+        const t = i18n[currentLang].static;
+        const $ = (id) => document.getElementById(id);
+        if ($('badge-label')) $('badge-label').textContent = t.badgeLabel;
+        if ($('main-title')) $('main-title').textContent = t.mainTitle;
+        if ($('main-title-accent')) $('main-title-accent').textContent = t.mainTitleAccent;
+        if ($('subtitle-text')) $('subtitle-text').textContent = t.subtitle;
+        if ($('highlight-badge')) $('highlight-badge').textContent = t.highlightBadge;
+        if ($('highlight-text')) $('highlight-text').textContent = t.highlightText;
+        if ($('label-site')) $('label-site').textContent = t.labelSite;
+        if ($('helper-text')) $('helper-text').textContent = t.helperText;
+        if ($('gov-chip')) $('gov-chip').textContent = t.govChip;
+        if ($('gov-text')) $('gov-text').textContent = t.govText;
+        if ($('footnote-text')) $('footnote-text').textContent = t.footnote;
+        const resultsTitleEl = document.querySelector('.results-title');
+        if (resultsTitleEl) resultsTitleEl.textContent = t.resultsTitle;
+        if (emptyState) emptyState.textContent = t.emptyState;
+        const btnLabel = button.querySelector('.btn-label');
+        if (btnLabel) btnLabel.textContent = t.buttonLabel;
+
+        // Update CTA labels if we already have a result
+        if (ctaSummary && lastData && lastData.result) {
+          const s = lastData.result.score ?? 0;
+          ctaPrimary.textContent = t.ctaPrimary;
+          ctaSecondary.textContent = t.ctaSecondary;
+          ctaText.textContent = t.ctaText.replace('{score}', String(s));
+          ctaPercentage.textContent = s + '%';
+        }
+      }
+
+      function setLoading(loading) {
+        isLoading = loading;
+        button.disabled = loading;
+        const label = button.querySelector('.btn-label');
+        const icon = button.querySelector('.btn-icon');
+        const existingSpinner = button.querySelector('.btn-spinner');
+
+        if (loading) {
+          label.textContent = 'Checking...';
+          if (icon) icon.style.display = 'none';
+          if (!existingSpinner) {
+            const spinner = document.createElement('span');
+            spinner.className = 'btn-spinner';
+            spinner.setAttribute('aria-hidden', 'true');
+            button.appendChild(spinner);
+          }
+        } else {
+          label.textContent = 'Run check';
+          if (icon) icon.style.display = '';
+          if (existingSpinner) existingSpinner.remove();
+        }
+      }
+
+      function classifyStatus(score) {
+        if (score >= 80) return 'good';
+        if (score >= 50) return 'warning';
+        return 'risk';
+      }
+
+      function renderResult(data) {
+        lastData = data;
+        const { result, error, disclaimer } = data || {};
+
+        errorBox.style.display = 'none';
+        resultsBody.innerHTML = '';
+
+        if (error) {
+          errorMessage.textContent = error;
+          errorBox.style.display = 'block';
+          scoreContainer.style.display = 'none';
+          statusChip.style.display = 'none';
+          resultsTarget.textContent = '';
+          if (ctaSummary) ctaSummary.style.display = 'none';
+          return;
+        }
+
+        if (!result) {
+          resultsBody.innerHTML =
+            '<div class="empty">No structured result was returned.</div>';
+          return;
+        }
+
+        const { url, score, status, checks } = result;
+
+        resultsTarget.textContent = url ? 'Homepage: ' + url : '';
+
+        if (typeof score === 'number') {
+          scoreContainer.style.display = 'inline-flex';
+          scoreValue.textContent = score + '%';
+
+          const kind = classifyStatus(score);
+          statusChip.className = 'status-chip ' + kind;
+          const dot = statusChip.querySelector('.status-dot');
+          if (dot) {
+            dot.className = 'status-dot ' + kind;
+          }
+          const statusMap = i18n[currentLang].status;
+          statusText.textContent = statusMap[kind] || status || '';
+          statusChip.style.display = 'inline-flex';
+        } else {
+          scoreContainer.style.display = 'none';
+          statusChip.style.display = 'none';
+        }
+
+        // CTA summary with readiness percentage
+        if (ctaSummary && typeof score === 'number') {
+          const t = i18n[currentLang].static;
+          ctaPercentage.textContent = score + '%';
+          ctaText.textContent = t.ctaText.replace('{score}', String(score));
+          ctaPrimary.textContent = t.ctaPrimary;
+          ctaSecondary.textContent = t.ctaSecondary;
+          ctaSummary.style.display = 'block';
+        } else if (ctaSummary) {
+          ctaSummary.style.display = 'none';
+        }
+
+        if (!Array.isArray(checks) || checks.length === 0) {
+          resultsBody.innerHTML =
+            '<div class="empty">No detailed checks were returned from the server.</div>';
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+
+        checks.forEach((c) => {
+          const row = document.createElement('div');
+          row.className = 'result-row';
+
+          const main = document.createElement('div');
+          main.className = 'result-main';
+
+          const label = document.createElement('div');
+          label.className = 'result-label';
+          label.textContent = c.label || 'Check';
+
+          const meta = document.createElement('div');
+          meta.className = 'result-meta';
+
+          const statusPill = document.createElement('span');
+          statusPill.className =
+            'meta-chip ' + (c.passed ? 'pill-pass' : 'pill-fail');
+          statusPill.textContent = c.passed ? 'Pass' : 'Attention';
+
+          const cat = document.createElement('span');
+          cat.className = 'meta-chip pill-category';
+          cat.textContent = c.category || 'General';
+
+          meta.appendChild(statusPill);
+          meta.appendChild(cat);
+
+          const detail = document.createElement('div');
+          detail.className = 'result-detail';
+          detail.textContent = c.details || '';
+
+          main.appendChild(label);
+          main.appendChild(meta);
+          main.appendChild(detail);
+
+          const req = document.createElement('div');
+          req.className = 'result-detail';
+          req.textContent =
+            c.requirement ||
+            'Relevant GDPR / transparency duty related to this area.';
+
+          row.appendChild(main);
+          row.appendChild(req);
+          frag.appendChild(row);
+        });
+
+        resultsBody.appendChild(frag);
+
+        if (disclaimer) {
+          const d = document.createElement('div');
+          d.className = 'footnote';
+          d.textContent = disclaimer;
+          resultsBody.appendChild(d);
+        }
+
+        emptyState.style.display = 'none';
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang');
+          if (!lang || lang === currentLang) return;
+          currentLang = lang;
+          langButtons.forEach((b) =>
+            b.classList.toggle('active', b === btn)
+          );
+          applyStaticTranslations();
+          if (lastData) {
+            renderResult(lastData);
+          }
+        });
+      });
+
+      // apply initial language (Albanian) texts
+      applyStaticTranslations();
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (isLoading) return;
+
+        let value = urlInput.value.trim();
+        if (!value) {
+          urlInput.focus();
+          return;
+        }
+
+        // Allow user to omit scheme: we add https:// server-side, but reflect here.
+        if (!/^https?:\/\//i.test(value)) {
+          value = 'https://' + value;
+        }
+
+        setLoading(true);
+        errorBox.style.display = 'none';
+
+        try {
+          // Artificial delay (3–6 seconds) so the user perceives backend work.
+          const minDelay = 3000;
+          const maxDelay = 6000;
+          const extra = Math.random() * (maxDelay - minDelay);
+          await new Promise((resolve) => setTimeout(resolve, minDelay + extra));
+
+          const res = await fetch('/api/analyze', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ url: value })
+          });
+
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok) {
+            throw new Error(
+              (data && data.error) ||
+                'Unexpected error while analyzing the website.'
+            );
+          }
+
+          renderResult(data);
+        } catch (err) {
+          console.error(err);
+          errorMessage.textContent =
+            err && err.message
+              ? err.message
+              : 'We could not reach the site. Please check the URL and try again.';
+          errorBox.style.display = 'block';
+          scoreContainer.style.display = 'none';
+          statusChip.style.display = 'none';
+          resultsTarget.textContent = '';
+        } finally {
+          setLoading(false);
+        }
+      });
+    </script>
+  </body>
+  </html>
+

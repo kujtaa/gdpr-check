@@ -1,0 +1,25 @@
+{
+  "name": "gdpr-check-webapp",
+  "version": "1.0.0",
+  "description": "Simple web app to heuristically check a website for basic GDPR transparency and cookie/notice requirements.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "keywords": [
+    "gdpr",
+    "privacy",
+    "compliance",
+    "cookie-banner",
+    "web-checker"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
